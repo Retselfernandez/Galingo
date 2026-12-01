@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://retselfernandez.github.io/Galingo/sitemap.xml

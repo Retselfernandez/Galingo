@@ -9,12 +9,14 @@
 App **multiplataforma** y ***offline-first*** para aprender gallego (nivel **A1**),
 con motor de **repetición espaciada** y **voz en gallego 100 % en el dispositivo**.
 
+🌐 **Web oficial y demo:** https://retselfernandez.github.io/Galingo/
+
 [![CI](https://github.com/Retselfernandez/Galingo/actions/workflows/build_beta.yml/badge.svg)](https://github.com/Retselfernandez/Galingo/actions/workflows/build_beta.yml)
 [![Beta](https://img.shields.io/badge/⬇%20Descargar-APK%20beta-3DDC84?logo=android&logoColor=white)](https://github.com/Retselfernandez/Galingo/releases/tag/beta)
 [![Flutter](https://img.shields.io/badge/Flutter-%E2%89%A5%203.19-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Plataformas](https://img.shields.io/badge/Android%20·%20iOS%20·%20macOS%20·%20Windows%20·%20Web-multiplataforma-6E4AFF)](#-plataformas)
 [![Idiomas](https://img.shields.io/badge/UI-8%20idiomas-blueviolet)](#-internacionalización)
-[![Tests](https://img.shields.io/badge/tests-49%20%E2%9C%94-success)](#-calidad)
+[![Tests](https://img.shields.io/badge/tests-55%20%E2%9C%94-success)](#-calidad)
 [![Landing](https://img.shields.io/badge/landing-Galingo-1E6BB8)](https://retselfernandez.github.io/Galingo/)
 [![Licencia](https://img.shields.io/badge/licencia-CC%20BY--NC%204.0-lightgrey)](LICENSE)
 

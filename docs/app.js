@@ -296,16 +296,16 @@
 
   const META = {
     gl: {
-      title: 'Galingo — Aprende galego falando, sen internet',
-      desc: 'Galingo é unha app de microaprendizaxe do galego (A1) con repetición espazada, voz neuronal no dispositivo e un modelo probabilístico de memoria. Beta aberta, código aberto.'
+      title: 'Galingo — App gratis para aprender galego A1 offline',
+      desc: 'Galingo é unha app gratis para aprender galego A1 con voz local, repetición espazada e xogos. Descarga a beta para Android, iOS, macOS e Windows.'
     },
     es: {
-      title: 'Galingo — Aprende gallego hablando, sin internet',
-      desc: 'Galingo es una app de microaprendizaje del gallego (A1) con repetición espaciada, voz neuronal en el dispositivo y un modelo probabilístico de memoria. Beta abierta, código abierto.'
+      title: 'Galingo — App gratis para aprender gallego A1 offline',
+      desc: 'Galingo es una app gratis para aprender gallego A1 con voz local, repetición espaciada y juegos. Descarga la beta para Android, iOS, macOS y Windows.'
     },
     en: {
-      title: 'Galingo — Learn Galician by speaking, offline',
-      desc: 'Galingo is a Galician (A1) microlearning app with spaced repetition, on-device neural voice and a probabilistic memory model. Open beta, open source.'
+      title: 'Galingo — Free app to learn Galician A1 offline now',
+      desc: 'Galingo is a free app to learn Galician A1 with local voice, spaced repetition and games. Download the beta for Android, iOS, macOS and Windows.'
     }
   };
 
