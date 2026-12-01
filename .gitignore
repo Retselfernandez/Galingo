@@ -104,3 +104,6 @@ galingo_banco_a1_540_preguntas.md
 # Ficheiros temporais de Word/LibreOffice
 ~$*.docx
 ~$*.xlsx
+.neon
+node_modules/
+.env.local
