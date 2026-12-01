@@ -28,19 +28,22 @@ class DesktopSidebar extends ConsumerWidget {
     final units = ref.watch(unitsWithStatusProvider).valueOrNull;
     final strings = AppLocalizations.of(context)!;
     final data = progress ?? UserProgressModel.initial();
+    final unitList = units ?? const <UnitWithStatus>[];
 
     final a1LessonIds = <String>{
-      for (final s in units ?? const <UnitWithStatus>[])
-        for (final l in s.unit.lessons) l.id,
+      for (final s in unitList) for (final l in s.unit.lessons) l.id,
     };
     final lessonsCompleted =
         data.completedLessonIds.where(a1LessonIds.contains).length;
+    final completedUnits = unitList.where((s) => s.isCompleted).length;
 
     return GalingoSidebar(
       userName: data.userName,
       xp: data.totalXp,
       streak: data.streakDays,
       lessonsCompleted: lessonsCompleted,
+      completedUnits: completedUnits,
+      totalUnits: unitList.length,
       progress: data,
       levelLabel: 'Nivel A1 — Iniciación',
       onLevelTap: () => _showLevelInfo(context, strings),

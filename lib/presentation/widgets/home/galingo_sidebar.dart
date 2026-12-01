@@ -16,6 +16,8 @@ class GalingoSidebar extends StatelessWidget {
   final int xp;
   final int streak;
   final int lessonsCompleted;
+  final int completedUnits;
+  final int totalUnits;
   final UserProgressModel progress;
   final String levelLabel;
   final VoidCallback onLevelTap;
@@ -31,6 +33,8 @@ class GalingoSidebar extends StatelessWidget {
     required this.xp,
     required this.streak,
     required this.lessonsCompleted,
+    required this.completedUnits,
+    required this.totalUnits,
     required this.progress,
     required this.levelLabel,
     required this.onLevelTap,
@@ -65,15 +69,24 @@ class GalingoSidebar extends StatelessWidget {
             child: Column(
               children: [
                 Expanded(
-                  child: SingleChildScrollView(
+                  child: Padding(
                     padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         _wordmark(),
                         const SizedBox(height: 24),
-                        _statsCard(context),
-                        const SizedBox(height: 14),
+                        _progressBlock(),
+                        // A tarxeta de Lester centrárase no oco entre o
+                        // progreso e as insignias.
+                        Expanded(
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 250),
+                              child: _statsCard(context),
+                            ),
+                          ),
+                        ),
                         _badges(context),
                         const SizedBox(height: 14),
                         _levelPill(context),
@@ -121,30 +134,32 @@ class GalingoSidebar extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
         child: Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: AppTheme.deepBlue.withValues(alpha: 0.45),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
           ),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.person, color: Colors.white, size: 20),
+                  const Icon(Icons.person, color: Colors.white, size: 22),
                   const SizedBox(width: 8),
                   Text(
                     userName,
                     style: GoogleFonts.nunito(
                       color: Colors.white,
-                      fontSize: 16,
+                      fontSize: 18,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
               Row(
                 children: [
                   _stat('⭐', '$xp', 'XP Total'),
@@ -161,9 +176,76 @@ class GalingoSidebar extends StatelessWidget {
     );
   }
 
+  /// Bloque compacto "O teu progreso" (trofeo + barra + paradas) adaptado
+  /// ao fondo escuro do sidebar.
+  Widget _progressBlock() {
+    final ratio =
+        totalUnits == 0 ? 0.0 : (completedUnits / totalUnits).clamp(0.0, 1.0);
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(10, 9, 10, 10),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 26,
+                height: 26,
+                decoration: const BoxDecoration(
+                  color: AppTheme.caminoGreen,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.emoji_events,
+                  color: Colors.white,
+                  size: 16,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'O teu progreso',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.nunito(
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              Text(
+                '$completedUnits / $totalUnits paradas',
+                style: GoogleFonts.nunito(
+                  color: Colors.white.withValues(alpha: 0.8),
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: LinearProgressIndicator(
+              value: ratio,
+              minHeight: 6,
+              backgroundColor: Colors.white.withValues(alpha: 0.16),
+              valueColor: const AlwaysStoppedAnimation(AppTheme.caminoGreen),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _divider() => Container(
         width: 1,
-        height: 34,
+        height: 40,
         color: Colors.white.withValues(alpha: 0.15),
       );
 
@@ -171,13 +253,13 @@ class GalingoSidebar extends StatelessWidget {
     return Expanded(
       child: Column(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 18)),
-          const SizedBox(height: 2),
+          Text(emoji, style: const TextStyle(fontSize: 20)),
+          const SizedBox(height: 3),
           Text(
             value,
             style: GoogleFonts.nunito(
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: FontWeight.w900,
             ),
           ),
@@ -185,7 +267,7 @@ class GalingoSidebar extends StatelessWidget {
             label,
             style: GoogleFonts.nunito(
               color: Colors.white.withValues(alpha: 0.75),
-              fontSize: 10.5,
+              fontSize: 11.5,
               fontWeight: FontWeight.w600,
             ),
           ),

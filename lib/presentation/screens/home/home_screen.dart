@@ -105,9 +105,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         );
 
     if (isWide) {
-      // O sidebar vive na casca (HomeShell) para seguir visible en todas as
-      // pestanas; aquí só queda o mapa co indicador de progreso.
-      return buildMap(pill);
+      // O sidebar vive na casca (HomeShell) e alí está o indicador de progreso;
+      // aquí queda só o mapa.
+      return buildMap(null);
     }
 
     // Layout estreito: barra superior + mapa.
