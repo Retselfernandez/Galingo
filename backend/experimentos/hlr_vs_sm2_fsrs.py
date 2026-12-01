@@ -20,7 +20,8 @@ import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from sklearn.metrics import roc_auc_score, roc_curve
+from sklearn.metrics import roc_auc_score, roc_curve, brier_score_loss
+from sklearn.linear_model import LogisticRegression
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, 'fsrs', '*.tsv')
@@ -117,6 +118,30 @@ def metrics(p, ph):
         auc = float('nan')
     return mae, rmse, auc
 
+def calibration_stats(p, ph, bins=10):
+    """Brier, Brier Skill Score, ECE y pendiente/intercepto de calibración."""
+    ph = np.clip(ph, 1e-6, 1 - 1e-6)
+    brier = float(brier_score_loss(p, ph))
+    base = float(np.mean(p))
+    brier_base = float(np.mean((p - base) ** 2))
+    bss = float(1.0 - brier / brier_base) if brier_base > 0 else float('nan')
+    # ECE con 10 bins de anchura fija
+    edges = np.linspace(0, 1, bins + 1)
+    ece = 0.0
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        m = (ph >= lo) & (ph < hi) if hi < 1 else (ph >= lo) & (ph <= hi)
+        if m.sum():
+            ece += (m.mean()) * abs(float(np.mean(p[m])) - float(np.mean(ph[m])))
+    # Pendiente e intercepto: regresión logística de y sobre logit(p)
+    logit = np.log(ph / (1 - ph)).reshape(-1, 1)
+    lr = LogisticRegression(C=1e6, solver='lbfgs', max_iter=1000).fit(logit, p)
+    slope = float(lr.coef_[0][0])
+    intercept = float(lr.intercept_[0])
+    auc_flip = float(roc_auc_score(p, 1 - ph))
+    return {'Brier': brier, 'BSS': bss, 'ECE': float(ece),
+            'cal_slope': slope, 'cal_intercept': intercept,
+            'AUC_flipped': auc_flip}
+
 def calibration(p, ph, bins=10):
     edges = np.linspace(0, 1, bins + 1)
     xs, ys = [], []
@@ -154,13 +179,15 @@ def main():
 
     mae_h, rmse_h, auc_h = metrics(te.p.values, p_hlr)
     mae_s, rmse_s, auc_s = metrics(te.p.values, p_sm2)
+    extra_h = calibration_stats(te.p.values, p_hlr)
+    extra_s = calibration_stats(te.p.values, p_sm2)
     mejora = 100 * (mae_s - mae_h) / mae_s if mae_s > 0 else 0
 
     res = {
         'eventos': int(len(ev)), 'usuarios': int(ev.user.nunique()),
         'theta': [float(x) for x in theta],
-        'HLR': {'MAE': mae_h, 'RMSE': rmse_h, 'AUC': auc_h},
-        'SM2': {'MAE': mae_s, 'RMSE': rmse_s, 'AUC': auc_s},
+        'HLR': {'MAE': mae_h, 'RMSE': rmse_h, 'AUC': auc_h, **extra_h},
+        'SM2': {'MAE': mae_s, 'RMSE': rmse_s, 'AUC': auc_s, **extra_s},
         'mejora_MAE_%': mejora,
     }
     print(json.dumps(res, indent=2, ensure_ascii=False))
@@ -173,7 +200,7 @@ def main():
     ax.bar(x - w/2, [mae_h, rmse_h], w, label='HLR', color='#2b6cb0')
     ax.bar(x + w/2, [mae_s, rmse_s], w, label='SM-2', color='#dd6b20')
     ax.set_xticks(x); ax.set_xticklabels(['MAE', 'RMSE'])
-    ax.set_ylabel('Error'); ax.set_title('Error de predicción (menor = mellor)')
+    ax.set_ylabel('Error'); ax.set_title('Error de predicción (menor = mejor)')
     ax.legend(); fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'fig_mae_rmse.png'), dpi=150); plt.close(fig)
 
     # 2) ROC
@@ -182,7 +209,7 @@ def main():
         fpr, tpr, _ = roc_curve(te.p.values, ph)
         ax.plot(fpr, tpr, label=name, color=c)
     ax.plot([0, 1], [0, 1], '--', color='grey', lw=1)
-    ax.set_xlabel('Falsos positivos'); ax.set_ylabel('Verdadeiros positivos')
+    ax.set_xlabel('Falsos positivos'); ax.set_ylabel('Verdaderos positivos')
     ax.set_title('Curva ROC'); ax.legend(); fig.tight_layout()
     fig.savefig(os.path.join(FIGS, 'fig_roc.png'), dpi=150); plt.close(fig)
 
@@ -192,7 +219,7 @@ def main():
         xs, ys = calibration(te.p.values, ph)
         ax.plot(xs, ys, 'o-', label=name, color=c)
     ax.plot([0, 1], [0, 1], '--', color='grey', lw=1)
-    ax.set_xlabel('Probabilidade predita'); ax.set_ylabel('Frecuencia observada')
+    ax.set_xlabel('Probabilidad predicha'); ax.set_ylabel('Frecuencia observada')
     ax.set_title('Curva de calibración'); ax.legend(); fig.tight_layout()
     fig.savefig(os.path.join(FIGS, 'fig_calibracion.png'), dpi=150); plt.close(fig)
 
@@ -203,8 +230,8 @@ def main():
     g = te2.groupby('bin', observed=True).agg(obs=('p', 'mean'), pred=('ph', 'mean'), n=('p', 'size'))
     xlab = [f'{int(b.left)}-{int(min(b.right, 999))}d' for b in g.index]
     ax.plot(xlab, g.obs, 'o-', label='Observado', color='#2f855a')
-    ax.plot(xlab, g.pred, 's--', label='HLR predito', color='#2b6cb0')
-    ax.set_xlabel('Intervalo desde o último repaso (días)'); ax.set_ylabel('Probabilidade de recordo')
+    ax.plot(xlab, g.pred, 's--', label='HLR predicho', color='#2b6cb0')
+    ax.set_xlabel('Intervalo desde el último repaso (días)'); ax.set_ylabel('Probabilidad de recuerdo')
     ax.set_title('Curva de olvido'); ax.legend(); fig.tight_layout()
     fig.savefig(os.path.join(FIGS, 'fig_retencion.png'), dpi=150); plt.close(fig)
 

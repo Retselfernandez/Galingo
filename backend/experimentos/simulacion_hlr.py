@@ -118,7 +118,7 @@ def main():
     ax.bar(x-w/2,[res['HLR']['Brier'],res['HLR']['MAE']],w,label='HLR',color='#2b6cb0')
     ax.bar(x+w/2,[res['SM2']['Brier'],res['SM2']['MAE']],w,label='SM-2',color='#dd6b20')
     ax.set_xticks(x); ax.set_xticklabels(['Brier','MAE']); ax.set_ylabel('Error')
-    ax.set_title('Simulación: erro de predición (menor = mellor)'); ax.legend()
+    ax.set_title('Simulación: error de predicción (menor = mejor)'); ax.legend()
     fig.tight_layout(); fig.savefig(os.path.join(FIGS,'sim_error.png'),dpi=150); plt.close(fig)
 
     fig,ax=plt.subplots(figsize=(5,5))
@@ -126,13 +126,13 @@ def main():
                     (p_sm2,f"SM-2 (AUC={res['SM2']['AUC']:.3f})",'#dd6b20')]:
         fpr,tpr,_=roc_curve(P[te],ph); ax.plot(fpr,tpr,label=nm,color=c)
     ax.plot([0,1],[0,1],'--',color='grey',lw=1); ax.set_xlabel('Falsos positivos')
-    ax.set_ylabel('Verdadeiros positivos'); ax.set_title('Simulación: curva ROC'); ax.legend()
+    ax.set_ylabel('Verdaderos positivos'); ax.set_title('Simulación: curva ROC'); ax.legend()
     fig.tight_layout(); fig.savefig(os.path.join(FIGS,'sim_roc.png'),dpi=150); plt.close(fig)
 
     fig,ax=plt.subplots(figsize=(5,5))
     for ph,nm,c in [(p_hlr,'HLR','#2b6cb0'),(p_sm2,'SM-2','#dd6b20')]:
         xs,ys=calib(P[te],ph); ax.plot(xs,ys,'o-',label=nm,color=c)
-    ax.plot([0,1],[0,1],'--',color='grey',lw=1); ax.set_xlabel('Probabilidade predita')
+    ax.plot([0,1],[0,1],'--',color='grey',lw=1); ax.set_xlabel('Probabilidad predicha')
     ax.set_ylabel('Frecuencia observada'); ax.set_title('Simulación: calibración'); ax.legend()
     fig.tight_layout(); fig.savefig(os.path.join(FIGS,'sim_calibracion.png'),dpi=150); plt.close(fig)
     print('Figuras en', FIGS)
