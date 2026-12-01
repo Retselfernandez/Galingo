@@ -20,6 +20,7 @@ import '../../providers/settings_provider.dart';
 import '../../../core/services/telemetry_service.dart';
 import '../../../core/services/asr_service.dart';
 import '../../widgets/speech/speech_exercise.dart';
+import '../../../core/utils/answer_validator.dart';
 import '../../widgets/gabi/gabi_widget.dart';
 
 /// LessonScreen — pantalla de lección con ejercicios progresivos
@@ -38,7 +39,8 @@ class LessonScreen extends ConsumerStatefulWidget {
 
 class _LessonScreenState extends ConsumerState<LessonScreen> {
   LessonModel? _lesson;
-  String _unitLevel = 'A1'; // L4: nivel real de la unidad padre (evita startsWith mágico)
+  String _unitLevel =
+      'A1'; // L4: nivel real de la unidad padre (evita startsWith mágico)
   int _currentExerciseIndex = 0;
   String? _selectedAnswer;
   bool _isAnswered = false;
@@ -53,7 +55,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   final TextEditingController _translationController = TextEditingController();
   // Registra el resultado del primer intento de cada ejercicio: { exerciseId: isCorrect }
   final Map<String, bool> _firstAttemptResults = {};
-  
+
   @override
   void initState() {
     super.initState();
@@ -102,7 +104,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final dynamic lesson = widget.overrideLesson ??
         await ContentService.instance.findLessonById(widget.lessonId);
     // L4: determinar el nivel real de la unidad que contiene esta lección
-    final parentUnit = await ContentService.instance.findUnitForLesson(widget.lessonId);
+    final parentUnit =
+        await ContentService.instance.findUnitForLesson(widget.lessonId);
     if (lesson != null) {
       final language = ref.read(settingsProvider).language;
       final localizedExercises = lesson.exercises.map<ExerciseModel>((e) {
@@ -124,30 +127,15 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   }
 
   bool get _isLastExercise =>
-      _lesson != null &&
-      _currentExerciseIndex >= _lesson!.exercises.length - 1;
+      _lesson != null && _currentExerciseIndex >= _lesson!.exercises.length - 1;
 
   bool _isFuzzyEqual(String userText, String targetText) {
-    String clean(String str) {
-      return str
-          .toLowerCase()
-          .trim()
-          .replaceAll(RegExp(r'\s+'), ' ')
-          .replaceAll(RegExp(r'[áàâãä]'), 'a')
-          .replaceAll(RegExp(r'[éèêë]'), 'e')
-          .replaceAll(RegExp(r'[íìîï]'), 'i')
-          .replaceAll(RegExp(r'[óòôõö]'), 'o')
-          .replaceAll(RegExp(r'[úùûü]'), 'u')
-          .replaceAll(RegExp(r'[ñ]'), 'n')
-          .replaceAll(RegExp(r'[ç]'), 'c')
-          .replaceAll(RegExp(r'[.,;:!?¡¿"()]'), '');
-    }
-    return clean(userText) == clean(targetText);
+    return AnswerValidator.isEquivalent(userText, targetText);
   }
 
   int _calculateVariableXp(dynamic exercise) {
     double difficulty = 0.2; // Dificultad base A1
-    
+
     // Aumentar dificultad por tipo de ejercicio
     if (exercise.type == ExerciseType.translation) {
       difficulty += 0.4;
@@ -161,7 +149,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     }
 
     // L4: usar _unitLevel en lugar de startsWith('a2') para determinar dificultad
-    final isA2orAbove = _unitLevel == 'A2' || _unitLevel == 'B1' || _unitLevel == 'B2';
+    final isA2orAbove =
+        _unitLevel == 'A2' || _unitLevel == 'B1' || _unitLevel == 'B2';
     if (isA2orAbove) {
       difficulty += 0.3;
     }
@@ -177,18 +166,19 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     if (exercise.type == ExerciseType.matching) d += 0.2;
     if (exercise.type == ExerciseType.fillBlank) d += 0.1;
     // L4: usar _unitLevel en lugar de startsWith('a2')
-    if (_unitLevel == 'A2' || _unitLevel == 'B1' || _unitLevel == 'B2') d += 0.3;
+    if (_unitLevel == 'A2' || _unitLevel == 'B1' || _unitLevel == 'B2') {
+      d += 0.3;
+    }
     return d.clamp(0.1, 1.0);
   }
 
   void _checkAnswer(String answer) {
     if (_isAnswered) return;
     final exercise = _lesson!.exercises[_currentExerciseIndex];
-    
+
     final bool correct = switch (exercise.type) {
-      ExerciseType.speech =>
-        textSimilarity(answer, exercise.correctAnswer) >=
-            AppConstants.speechPassThreshold,
+      ExerciseType.speech => textSimilarity(answer, exercise.correctAnswer) >=
+          AppConstants.speechPassThreshold,
       // El InteractiveMatchingWidget solo llama a onCompleted cuando TODOS los
       // pares son correctos, así que completar el emparejamiento es un acierto.
       ExerciseType.matching => true,
@@ -338,17 +328,19 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     // 3) Telemetría (non crítico).
     try {
       TelemetryService.instance.enqueueEvents(
-        events.map((e) => {
-          'event_id':
-              '${e.wordId}_${DateTime.now().millisecondsSinceEpoch}_${events.indexOf(e)}',
-          'user_id': TelemetryService.instance.userId,
-          'item_id': e.wordId,
-          'resultado': e.p,
-          'intervalo_dias': e.t,
-          'aciertos': e.s,
-          'fallos': e.f,
-          'dificultad': e.d,
-        }).toList(),
+        events
+            .map((e) => {
+                  'event_id':
+                      '${e.wordId}_${DateTime.now().millisecondsSinceEpoch}_${events.indexOf(e)}',
+                  'user_id': TelemetryService.instance.userId,
+                  'item_id': e.wordId,
+                  'resultado': e.p,
+                  'intervalo_dias': e.t,
+                  'aciertos': e.s,
+                  'fallos': e.f,
+                  'dificultad': e.d,
+                })
+            .toList(),
       );
       unawaited(TelemetryService.instance.sync());
     } catch (e) {
@@ -439,11 +431,13 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     // A cabeceira da lección é do fondo do tema (clara en modo claro), así que
     // as iconas da barra de estado deben ser escuras para verse.
-    final base = isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark;
+    final base =
+        isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: base.copyWith(
         statusBarColor: Colors.transparent,
-        systemNavigationBarColor: isDark ? AppTheme.backgroundDark : Colors.white,
+        systemNavigationBarColor:
+            isDark ? AppTheme.backgroundDark : Colors.white,
         systemNavigationBarIconBrightness:
             isDark ? Brightness.light : Brightness.dark,
       ),
@@ -466,7 +460,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             children: [
               const Text('❌', style: TextStyle(fontSize: 48)),
               const SizedBox(height: 12),
-              Text(AppLocalizations.of(context)!.lessonNotFound(widget.lessonId)),
+              Text(AppLocalizations.of(context)!
+                  .lessonNotFound(widget.lessonId)),
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: () => context.go(AppRoutes.home),
@@ -493,9 +488,10 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           Expanded(
             child: Center(
               child: Container(
-                constraints:
-                    const BoxConstraints(maxWidth: AppConstants.maxContentWidth),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                constraints: const BoxConstraints(
+                    maxWidth: AppConstants.maxContentWidth),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: SingleChildScrollView(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -522,7 +518,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     );
   }
 
-  Widget _buildHeader(BuildContext context, LessonModel lesson, double progress) {
+  Widget _buildHeader(
+      BuildContext context, LessonModel lesson, double progress) {
     // Android 15+/16 (edge-to-edge): engade o alto da barra de estado para que
     // o título e o botón de pechar non queden debaixo dela.
     final topInset = MediaQuery.of(context).padding.top;
@@ -577,7 +574,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             // XP actual — Se oculta en pantallas muy estrechas
             if (MediaQuery.of(context).size.width > 480) ...[
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
                   color: AppTheme.accentGold.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
@@ -740,7 +738,12 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             const SizedBox(height: 14),
 
             // Opciones de texto (multiple choice / fill blank)
-            if (_shuffledOptions.isNotEmpty && exercise.options.contains(exercise.correctAnswer) && exercise.type != ExerciseType.matching && exercise.type != ExerciseType.speech && exercise.type != ExerciseType.ordering && exercise.type != ExerciseType.image)
+            if (_shuffledOptions.isNotEmpty &&
+                exercise.options.contains(exercise.correctAnswer) &&
+                exercise.type != ExerciseType.matching &&
+                exercise.type != ExerciseType.speech &&
+                exercise.type != ExerciseType.ordering &&
+                exercise.type != ExerciseType.image)
               Column(
                 children: [
                   for (var i = 0; i < _shuffledOptions.length; i++) ...[
@@ -793,12 +796,17 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: context.accent, width: 2),
+                          borderSide:
+                              BorderSide(color: context.accent, width: 2),
                         ),
                         filled: true,
                         fillColor: _isAnswered
-                            ? (Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade800 : Colors.grey.shade100)
-                            : (Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade900 : Colors.white),
+                            ? (Theme.of(context).brightness == Brightness.dark
+                                ? Colors.grey.shade800
+                                : Colors.grey.shade100)
+                            : (Theme.of(context).brightness == Brightness.dark
+                                ? Colors.grey.shade900
+                                : Colors.white),
                       ),
                       onChanged: (text) {
                         // Forzar reconstrucción de botón de validar
@@ -811,9 +819,12 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                         padding: const EdgeInsets.all(12),
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          color: AppTheme.successGreenLight.withValues(alpha: 0.3),
+                          color:
+                              AppTheme.successGreenLight.withValues(alpha: 0.3),
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppTheme.successGreen.withValues(alpha: 0.3)),
+                          border: Border.all(
+                              color:
+                                  AppTheme.successGreen.withValues(alpha: 0.3)),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -883,7 +894,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     String correctAnswer,
   ) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    Color borderColor = isDark ? Colors.white.withValues(alpha: 0.15) : AppTheme.primaryBlue.withValues(alpha: 0.2);
+    Color borderColor = isDark
+        ? Colors.white.withValues(alpha: 0.15)
+        : AppTheme.primaryBlue.withValues(alpha: 0.2);
     Color bgColor = isDark ? AppTheme.surfaceDark2 : context.accentSoft;
     Color textColor = isDark ? Colors.white : context.textPrimary;
 
@@ -1008,23 +1021,40 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
 
   String? _imageAssetName(String word) {
     const map = {
-      'plátano': 'platano', 'platano': 'platano',
-      'tomate': 'tomate', 'herba': 'herba', 'silla': 'silla',
-      'mesa': 'mesa', 'cama': 'cama', 'puerta': 'puerta',
-      'ventana': 'ventana', 'armario': 'armario',
-      'sofá': 'sofa', 'sofa': 'sofa',
+      'plátano': 'platano',
+      'platano': 'platano',
+      'tomate': 'tomate',
+      'herba': 'herba',
+      'silla': 'silla',
+      'mesa': 'mesa',
+      'cama': 'cama',
+      'puerta': 'puerta',
+      'ventana': 'ventana',
+      'armario': 'armario',
+      'sofá': 'sofa',
+      'sofa': 'sofa',
     };
     return map[word.toLowerCase()];
   }
 
   Widget _emojiWidget(String word) {
     const emoji = {
-      'plátano': '🍌', 'platano': '🍌', 'tomate': '🍅', 'herba': '🌿',
-      'silla': '🪑', 'mesa': '🍽️', 'cama': '🛏️', 'sofá': '🛋️', 'sofa': '🛋️',
-      'puerta': '🚪', 'ventana': '🪟', 'armario': '🧥',
+      'plátano': '🍌',
+      'platano': '🍌',
+      'tomate': '🍅',
+      'herba': '🌿',
+      'silla': '🪑',
+      'mesa': '🍽️',
+      'cama': '🛏️',
+      'sofá': '🛋️',
+      'sofa': '🛋️',
+      'puerta': '🚪',
+      'ventana': '🪟',
+      'armario': '🧥',
     };
     final e = emoji[word.toLowerCase()];
-    return Center(child: Text(e ?? '🖼️', style: const TextStyle(fontSize: 40)));
+    return Center(
+        child: Text(e ?? '🖼️', style: const TextStyle(fontSize: 40)));
   }
 
   Widget _buildMatchingWidget(BuildContext context, dynamic exercise) {
@@ -1081,7 +1111,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                   padding: const EdgeInsets.all(6),
                   child: Text(
                     AppLocalizations.of(context)!.typeAnswer,
-                    style: TextStyle(color: context.textSecondary, fontSize: 13),
+                    style:
+                        TextStyle(color: context.textSecondary, fontSize: 13),
                   ),
                 ),
               for (final w in _orderChosen) _orderChip(w, chosen: true),
@@ -1095,7 +1126,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             decoration: BoxDecoration(
               color: AppTheme.successGreenLight.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppTheme.successGreen.withValues(alpha: 0.3)),
+              border: Border.all(
+                  color: AppTheme.successGreen.withValues(alpha: 0.3)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1209,9 +1241,13 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  _isCorrect ? AppLocalizations.of(context)!.veryGood : AppLocalizations.of(context)!.incorrect,
+                  _isCorrect
+                      ? AppLocalizations.of(context)!.veryGood
+                      : AppLocalizations.of(context)!.incorrect,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: _isCorrect ? AppTheme.successGreen : AppTheme.errorRed,
+                        color: _isCorrect
+                            ? AppTheme.successGreen
+                            : AppTheme.errorRed,
                         fontWeight: FontWeight.w800,
                       ),
                 ),
@@ -1279,7 +1315,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
               exercise.type == ExerciseType.ordering)) {
         final textInput = _translationController.text.trim();
         final hasInput = textInput.isNotEmpty;
-        
+
         return SizedBox(
           width: double.infinity,
           child: Semantics(
@@ -1290,11 +1326,13 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
               style: FilledButton.styleFrom(
                 backgroundColor: AppTheme.primaryBlue,
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16)),
               ),
               child: Text(
                 AppLocalizations.of(context)!.verifyAnswer,
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                style:
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
               ),
             ),
           ),
@@ -1307,7 +1345,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       width: double.infinity,
       child: Semantics(
         button: true,
-        label: _isLastExercise ? AppLocalizations.of(context)!.finishLessonTip : AppLocalizations.of(context)!.nextExerciseTip,
+        label: _isLastExercise
+            ? AppLocalizations.of(context)!.finishLessonTip
+            : AppLocalizations.of(context)!.nextExerciseTip,
         child: FilledButton(
           onPressed: _nextExercise,
           style: FilledButton.styleFrom(
@@ -1318,7 +1358,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           ),
           child: Text(
-            _isLastExercise ? AppLocalizations.of(context)!.finishLesson : AppLocalizations.of(context)!.next,
+            _isLastExercise
+                ? AppLocalizations.of(context)!.finishLesson
+                : AppLocalizations.of(context)!.next,
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -1352,7 +1394,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           foregroundColor: context.accent,
           side: BorderSide(color: context.accent, width: 2),
           padding: const EdgeInsets.symmetric(vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         ),
       ),
     );
@@ -1457,7 +1500,8 @@ class _LessonCompletedDialog extends StatelessWidget {
                 ),
                 child: Text(
                   AppLocalizations.of(context)!.continuePath,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                  style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.w700),
                 ),
               ),
             ),
@@ -1466,7 +1510,8 @@ class _LessonCompletedDialog extends StatelessWidget {
       ),
     )
         .animate()
-        .scaleXY(begin: 0.8, end: 1.0, curve: Curves.elasticOut, duration: 600.ms)
+        .scaleXY(
+            begin: 0.8, end: 1.0, curve: Curves.elasticOut, duration: 600.ms)
         .fadeIn(duration: 300.ms);
   }
 }
@@ -1486,7 +1531,8 @@ class InteractiveMatchingWidget extends StatefulWidget {
   });
 
   @override
-  State<InteractiveMatchingWidget> createState() => _InteractiveMatchingWidgetState();
+  State<InteractiveMatchingWidget> createState() =>
+      _InteractiveMatchingWidgetState();
 }
 
 class _InteractiveMatchingWidgetState extends State<InteractiveMatchingWidget> {
@@ -1526,7 +1572,7 @@ class _InteractiveMatchingWidgetState extends State<InteractiveMatchingWidget> {
 
     _leftItems = widget.matchingPairs.map((p) => p['left']!).toList();
     _rightItems = widget.matchingPairs.map((p) => p['right']!).toList();
-    
+
     // Barajar de forma aleatoria
     _leftItems.shuffle();
     _rightItems.shuffle();
@@ -1654,7 +1700,8 @@ class _InteractiveMatchingWidgetState extends State<InteractiveMatchingWidget> {
     required VoidCallback onTap,
   }) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    Color borderColor = isDark ? Colors.white.withValues(alpha: 0.1) : Colors.grey.shade300;
+    Color borderColor =
+        isDark ? Colors.white.withValues(alpha: 0.1) : Colors.grey.shade300;
     Color bgColor = isDark ? AppTheme.surfaceDark : Colors.white;
     Color textColor = isDark ? Colors.white : context.textPrimary;
 

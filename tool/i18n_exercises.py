@@ -179,7 +179,9 @@ def process(e, tl):
     if hint:
         entry['hint'] = mt(hint, tl)
     if e['type'] == 'multiple_choice':
-        if not is_meaning_kept(e['question']):
+        # `keepOptions`: as opcións e a resposta son contido galego obxectivo
+        # (números, cores, formas) e non se deben traducir.
+        if not e.get('keepOptions') and not is_meaning_kept(e['question']):
             entry['options'] = '\u0001'.join(_tr_opt(o, tl) for o in e['options'])
             entry['correctAnswer'] = _tr_opt(e['correctAnswer'], tl)
     elif e['type'] == 'matching' and e.get('matchingPairs'):
@@ -219,7 +221,7 @@ def collect_strings(e):
         out.append(expl)
     if e.get('hint'):
         out.append(e['hint'])
-    if t == 'multiple_choice' and not is_meaning_kept(e['question']):
+    if t == 'multiple_choice' and not e.get('keepOptions') and not is_meaning_kept(e['question']):
         out.extend(o for o in e['options'] if not PROPER.match(o.strip()))
         if not PROPER.match(e['correctAnswer'].strip()):
             out.append(e['correctAnswer'])

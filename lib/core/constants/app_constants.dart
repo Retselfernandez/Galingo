@@ -7,6 +7,7 @@ class AppConstants {
 
   static const String appName = 'Galingo';
   static const String appTagline = 'Aprende galego, paso a paso';
+  static const String appVersion = '1.5.0';
 
   // ─── Backend (telemetría + voz) ───────────────────────────────────────────
   /// URL base del backend. En la beta se compila con:
@@ -44,6 +45,7 @@ class AppConstants {
   /// Axustado ó ASR on-device: ~94 % de acertos en audio correcto e 0 falsos
   /// positivos en frases cruzadas.
   static const double speechPassThreshold = 0.65;
+
   /// Umbral para el mensaje intermedio ("case").
   static const double speechAlmostThreshold = 0.5;
 
@@ -60,7 +62,8 @@ class AppConstants {
   static bool get hasMultipleLevels => enabledLevels.length > 1;
 
   // Timing
-  static const Duration exerciseTransitionDuration = Duration(milliseconds: 400);
+  static const Duration exerciseTransitionDuration =
+      Duration(milliseconds: 400);
   static const Duration gabiBounceDuration = Duration(milliseconds: 1800);
 
   // Diseño - breakpoints para macOS desktop

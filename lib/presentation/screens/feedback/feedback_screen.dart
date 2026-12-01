@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
+import 'package:galingo/core/constants/app_constants.dart';
 import 'package:galingo/core/router/app_router.dart';
 import 'package:galingo/core/services/telemetry_service.dart';
 import 'package:galingo/l10n/app_localizations.dart';
@@ -18,6 +19,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   String _categoria = 'bug';
   final _controller = TextEditingController();
   bool _enviado = false;
+  bool _sending = false;
 
   @override
   void initState() {
@@ -38,15 +40,18 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   }
 
   Future<void> _enviar() async {
+    if (_sending) return;
+    setState(() => _sending = true);
     final progress = ref.read(progressNotifierProvider).valueOrNull;
+    final pantalla = GoRouterState.of(context).uri.toString();
     final payload = {
       'report_id': const Uuid().v4(),
       'user_id': TelemetryService.instance.userId,
       'categoria': _categoria,
       'texto': _controller.text.trim(),
       'plataforma': Platform.operatingSystem,
-      'version_app': '1.0.0',
-      'pantalla': ModalRoute.of(context)?.settings.name ?? 'desconocida',
+      'version_app': AppConstants.appVersion,
+      'pantalla': pantalla,
       'mae_hlr': progress?.hlrMae,
       'mae_sm2': progress?.sm2Mae,
       'eventos_recientes': (progress?.hlrEvents ?? const [])
@@ -54,9 +59,13 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
           .map((e) => e.toJson())
           .toList(),
     };
-    await TelemetryService.instance.enqueueFeedback(payload);
-    await TelemetryService.instance.sync();
-    if (mounted) setState(() => _enviado = true);
+    try {
+      await TelemetryService.instance.enqueueFeedback(payload);
+      await TelemetryService.instance.sync();
+      if (mounted) setState(() => _enviado = true);
+    } finally {
+      if (mounted) setState(() => _sending = false);
+    }
   }
 
   @override
@@ -137,8 +146,16 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                onPressed: _controller.text.trim().isEmpty ? null : _enviar,
-                child: Text(l.reportSend),
+                onPressed: _controller.text.trim().isEmpty || _sending
+                    ? null
+                    : _enviar,
+                child: _sending
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l.reportSend),
               ),
             ),
           ],

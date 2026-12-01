@@ -6578,7 +6578,7 @@
               "category": "L",
               "question": "Lee: «Hoxe é luns, 5 de outubro.» ¿Qué día de la semana es?",
               "options": [],
-              "correctAnswer": "Lunes",
+              "correctAnswer": "Luns",
               "explanation": "El texto dice «luns».",
               "i18n": {
                 "es": {
@@ -6621,7 +6621,7 @@
               "category": "L",
               "question": "Lee: «A clase empeza ás nove e remata ás once.» ¿A qué hora empieza?",
               "options": [],
-              "correctAnswer": "A las nueve",
+              "correctAnswer": "Ás nove",
               "explanation": "«Empeza ás nove» indica el inicio.",
               "i18n": {
                 "es": {
@@ -6664,7 +6664,7 @@
               "category": "L",
               "question": "Lee: «O meu aniversario é o 15 de maio.» ¿En qué mes es?",
               "options": [],
-              "correctAnswer": "Mayo",
+              "correctAnswer": "Maio",
               "explanation": "«Maio» es mayo.",
               "i18n": {
                 "es": {
@@ -6707,7 +6707,7 @@
               "category": "L",
               "question": "Lee: «A tenda abre de luns a sábado.» ¿Abre el domingo?",
               "options": [],
-              "correctAnswer": "No",
+              "correctAnswer": "Non",
               "explanation": "El texto dice «de luns a sábado», es decir, no abre el domingo.",
               "i18n": {
                 "es": {
@@ -8497,8 +8497,8 @@
               "question": "Audio: «Teño dous irmáns e unha irmá.» ¿Cuántos hermanos tiene?",
               "options": [
                 "tres",
-                "dos",
-                "uno"
+                "dous",
+                "un"
               ],
               "correctAnswer": "tres",
               "explanation": "Dos hermanos y una hermana suman tres.",
@@ -8509,48 +8509,35 @@
                 },
                 "en": {
                   "question": "Audio: «Teño dous irmáns e unha irmá.» How many siblings do you have?",
-                  "explanation": "Two brothers and a sister make three.",
-                  "options": "three\u0001two\u0001one",
-                  "correctAnswer": "three"
+                  "explanation": "Two brothers and a sister make three."
                 },
                 "de": {
                   "question": "Audio: «Teño dous irmáns e unha irmá.» Wie viele Geschwister hast du?",
-                  "explanation": "Zwei Brüder und eine Schwester ergeben drei.",
-                  "options": "drei\u0001zwei\u0001eins",
-                  "correctAnswer": "drei"
+                  "explanation": "Zwei Brüder und eine Schwester ergeben drei."
                 },
                 "fr": {
                   "question": "Audio : «Teño dous irmáns e unha irmá.» Combien de frères et sœurs avez-vous ?",
-                  "explanation": "Deux frères et une sœur font trois.",
-                  "options": "trois\u0001deux\u0001un",
-                  "correctAnswer": "trois"
+                  "explanation": "Deux frères et une sœur font trois."
                 },
                 "pt": {
                   "question": "Áudio: «Teño dous irmáns e unha irmá.» Quantos irmãos você tem?",
-                  "explanation": "Dois irmãos e uma irmã são três.",
-                  "options": "três\u0001dois\u0001um",
-                  "correctAnswer": "três"
+                  "explanation": "Dois irmãos e uma irmã são três."
                 },
                 "it": {
                   "question": "Audio: «Teño dous irmáns e unha irmá.» Quanti fratelli hai?",
-                  "explanation": "Due fratelli e una sorella fanno tre.",
-                  "options": "tre\u0001due\u0001uno",
-                  "correctAnswer": "tre"
+                  "explanation": "Due fratelli e una sorella fanno tre."
                 },
                 "ro": {
                   "question": "Audio: «Teño dous irmáns e unha irmá.» Câți frați aveți?",
-                  "explanation": "Doi frați și o soră fac trei.",
-                  "options": "trei\u0001două\u0001unul",
-                  "correctAnswer": "trei"
+                  "explanation": "Doi frați și o soră fac trei."
                 },
                 "zh": {
                   "question": "音频：«Teño dous irmáns e unha irmá.» 你有几个兄弟姐妹？",
-                  "explanation": "两个兄弟和一个姐妹一共三个人。",
-                  "options": "三\u0001二\u0001一",
-                  "correctAnswer": "三"
+                  "explanation": "两个兄弟和一个姐妹一共三个人。"
                 }
               },
-              "audioAsset": "assets/audio/exercises/4E01.mp3"
+              "audioAsset": "assets/audio/exercises/4E01.mp3",
+              "keepOptions": true
             },
             {
               "id": "4E02",
@@ -8984,7 +8971,7 @@
               "category": "L",
               "question": "Lee: «Na miña casa vivimos catro: a miña nai, o meu pai, a miña irmá e eu.» ¿Cuántas personas viven?",
               "options": [],
-              "correctAnswer": "Cuatro",
+              "correctAnswer": "Catro",
               "explanation": "El texto lo dice con «vivimos catro».",
               "i18n": {
                 "es": {
@@ -9027,7 +9014,7 @@
               "category": "L",
               "question": "Lee: «Ana ten dous fillos: Pablo e Lucía. Pablo ten oito anos.» ¿Cuántos años tiene Pablo?",
               "options": [],
-              "correctAnswer": "Ocho",
+              "correctAnswer": "Oito",
               "explanation": "El texto dice «ten oito anos».",
               "i18n": {
                 "es": {
@@ -9070,7 +9057,7 @@
               "category": "L",
               "question": "Lee: «Os meus avós viven nunha aldea. Teñen unha horta.» ¿Dónde viven?",
               "options": [],
-              "correctAnswer": "En una aldea",
+              "correctAnswer": "Nunha aldea",
               "explanation": "«Nunha» equivale a «en una».",
               "i18n": {
                 "es": {
@@ -9113,7 +9100,7 @@
               "category": "L",
               "question": "Lee: «O meu curmán Brais é enxeñeiro. A súa irmá é médica.» ¿Quién es médica?",
               "options": [],
-              "correctAnswer": "La hermana de Brais",
+              "correctAnswer": "A irmá de Brais",
               "explanation": "«A súa irmá» se refiere a la hermana de Brais.",
               "i18n": {
                 "es": {
@@ -9634,62 +9621,49 @@
               "id": "5V07",
               "type": "multiple_choice",
               "category": "V",
-              "question": "¿Qué color es «branco»?",
+              "question": "¿Cómo se dice «blanco» en galego?",
               "options": [
-                "blanco",
+                "branco",
                 "negro",
                 "gris"
               ],
-              "correctAnswer": "blanco",
-              "explanation": "«Branco» es el blanco.",
+              "correctAnswer": "branco",
+              "explanation": "«Branco» significa blanco.",
               "i18n": {
                 "es": {
-                  "question": "¿Qué color es «branco»?",
+                  "question": "¿Cómo se dice «blanco» en galego?",
                   "explanation": "«Branco» es el blanco."
                 },
                 "en": {
-                  "question": "What color is \"white\"?",
-                  "explanation": "\"Branco\" is the white one.",
-                  "options": "white\u0001black\u0001grey",
-                  "correctAnswer": "white"
+                  "question": "How do you say “white” in Galician?",
+                  "explanation": "\"Branco\" is the white one."
                 },
                 "de": {
-                  "question": "Welche Farbe hat „Weiß“?",
-                  "explanation": "„Branco“ ist der Weiße.",
-                  "options": "Weiß\u0001Schwarz\u0001grau",
-                  "correctAnswer": "Weiß"
+                  "question": "Wie sagt man „weiß“ auf Galicisch?",
+                  "explanation": "„Branco“ ist der Weiße."
                 },
                 "fr": {
-                  "question": "De quelle couleur est « blanc » ?",
-                  "explanation": "\"Branco\" est le blanc.",
-                  "options": "blanc\u0001noir\u0001gris",
-                  "correctAnswer": "blanc"
+                  "question": "Comment dit-on « blanc » en galicien ?",
+                  "explanation": "\"Branco\" est le blanc."
                 },
                 "pt": {
-                  "question": "Qual é a cor do “branco”?",
-                  "explanation": "\"Branco\" é o branco.",
-                  "options": "branco\u0001preto\u0001cinza",
-                  "correctAnswer": "branco"
+                  "question": "Como se diz «branco» em galego?",
+                  "explanation": "\"Branco\" é o branco."
                 },
                 "it": {
-                  "question": "Di che colore è il \"bianco\"?",
-                  "explanation": "\"Branco\" è quello bianco.",
-                  "options": "bianco\u0001nero\u0001grigio",
-                  "correctAnswer": "bianco"
+                  "question": "Come si dice «bianco» in galiziano?",
+                  "explanation": "\"Branco\" è quello bianco."
                 },
                 "ro": {
-                  "question": "Ce culoare este \"albul\"?",
-                  "explanation": "„Branco” este cel alb.",
-                  "options": "alb\u0001negru\u0001gri",
-                  "correctAnswer": "alb"
+                  "question": "Cum se spune „alb” în galiciană?",
+                  "explanation": "„Branco” este cel alb."
                 },
                 "zh": {
-                  "question": "“白”是什么颜色？",
-                  "explanation": "“Branco”是白色的。",
-                  "options": "白色的\u0001黑色的\u0001灰色的",
-                  "correctAnswer": "白色的"
+                  "question": "“白色”用加利西亚语怎么说？",
+                  "explanation": "“Branco”是白色的。"
                 }
-              }
+              },
+              "keepOptions": true
             },
             {
               "id": "5V08",
@@ -11492,7 +11466,7 @@
               "category": "L",
               "question": "Lee: «Lucía é alta, morena e moi simpática.» ¿Cómo es Lucía?",
               "options": [],
-              "correctAnswer": "Alta, morena y simpática",
+              "correctAnswer": "Alta, morena e simpática",
               "explanation": "Son las tres características del texto.",
               "i18n": {
                 "es": {
@@ -11535,7 +11509,7 @@
               "category": "L",
               "question": "Lee: «O meu coche é vello pero é vermello.» ¿De qué color es el coche?",
               "options": [],
-              "correctAnswer": "Rojo",
+              "correctAnswer": "Vermello",
               "explanation": "«Vermello» es rojo.",
               "i18n": {
                 "es": {
@@ -11578,7 +11552,7 @@
               "category": "L",
               "question": "Lee: «Os zapatos de Pedro son novos e negros.» ¿Son viejos?",
               "options": [],
-              "correctAnswer": "No, son nuevos",
+              "correctAnswer": "Non, son novos",
               "explanation": "El texto dice «novos».",
               "i18n": {
                 "es": {
@@ -14256,7 +14230,7 @@
               "category": "L",
               "question": "Lee: «Marta almorza café con leite e pan.» ¿Qué desayuna?",
               "options": [],
-              "correctAnswer": "Café con leche y pan",
+              "correctAnswer": "Café con leite e pan",
               "explanation": "En gallego, «almorzar» significa desayunar.",
               "i18n": {
                 "es": {
@@ -14299,7 +14273,7 @@
               "category": "L",
               "question": "Lee: «Pedro non come carne. Só come peixe e verduras.» ¿Come carne?",
               "options": [],
-              "correctAnswer": "No",
+              "correctAnswer": "Non",
               "explanation": "El texto dice «non come carne».",
               "i18n": {
                 "es": {
@@ -14342,7 +14316,7 @@
               "category": "L",
               "question": "Lee: «O polbo á feira leva polbo, pataca e aceite.» ¿Qué lleva?",
               "options": [],
-              "correctAnswer": "Pulpo, patata y aceite",
+              "correctAnswer": "Polbo, pataca e aceite",
               "explanation": "Son los tres ingredientes del texto.",
               "i18n": {
                 "es": {
@@ -14385,7 +14359,7 @@
               "category": "L",
               "question": "Lee: «Na Coruña hai moitos restaurantes de marisco. O marisco é caro.» ¿Es barato el marisco?",
               "options": [],
-              "correctAnswer": "No, es caro",
+              "correctAnswer": "Non, é caro",
               "explanation": "El texto dice «é caro».",
               "i18n": {
                 "es": {
@@ -16459,7 +16433,7 @@
               "category": "L",
               "question": "Lee: «Vivo nun piso en Vigo. Ten tres cuartos, unha cociña e dous baños.» ¿Cuántos baños tiene?",
               "options": [],
-              "correctAnswer": "Dos",
+              "correctAnswer": "Dous",
               "explanation": "El texto dice «dous baños».",
               "i18n": {
                 "es": {
@@ -16502,7 +16476,7 @@
               "category": "L",
               "question": "Lee: «No salón hai un sofá, unha mesa e unha televisión.» ¿Qué hay en el salón?",
               "options": [],
-              "correctAnswer": "Un sofá, una mesa y una televisión",
+              "correctAnswer": "Un sofá, unha mesa e unha televisión",
               "explanation": "Son los tres objetos del texto.",
               "i18n": {
                 "es": {
@@ -16545,7 +16519,7 @@
               "category": "L",
               "question": "Lee: «O meu cuarto ten unha cama e un armario. Non ten xanela.» ¿Tiene ventana?",
               "options": [],
-              "correctAnswer": "No",
+              "correctAnswer": "Non",
               "explanation": "El texto dice «non ten xanela».",
               "i18n": {
                 "es": {
@@ -16588,7 +16562,7 @@
               "category": "L",
               "question": "Lee: «A casa de Ana ten xardín. O gato dorme no xardín.» ¿Dónde duerme el gato?",
               "options": [],
-              "correctAnswer": "En el jardín",
+              "correctAnswer": "No xardín",
               "explanation": "El texto dice «no xardín».",
               "i18n": {
                 "es": {
@@ -19090,7 +19064,7 @@
               "category": "L",
               "question": "Lee: «Marta levántase ás sete. Almorza ás oito e traballa ata as catro.» ¿Hasta qué hora trabaja?",
               "options": [],
-              "correctAnswer": "Hasta las cuatro",
+              "correctAnswer": "Ata as catro",
               "explanation": "«Ata as catro» significa hasta las cuatro.",
               "i18n": {
                 "es": {
@@ -19133,7 +19107,7 @@
               "category": "L",
               "question": "Lee: «Pedro xanta ás dúas e cea ás nove.» ¿Cuándo cena?",
               "options": [],
-              "correctAnswer": "A las nueve",
+              "correctAnswer": "Ás nove",
               "explanation": "«Cea ás nove» indica la hora.",
               "i18n": {
                 "es": {
@@ -19176,7 +19150,7 @@
               "category": "L",
               "question": "Lee: «Eu estudo pola mañá e traballo pola tarde.» ¿Cuándo trabaja?",
               "options": [],
-              "correctAnswer": "Por la tarde",
+              "correctAnswer": "Pola tarde",
               "explanation": "El texto dice «traballo pola tarde».",
               "i18n": {
                 "es": {
@@ -19219,7 +19193,7 @@
               "category": "L",
               "question": "Lee: «Ana nunca almorza fóra de casa.» ¿Dónde desayuna?",
               "options": [],
-              "correctAnswer": "En casa",
+              "correctAnswer": "Na casa",
               "explanation": "«Nunca fóra de casa» significa siempre en casa.",
               "i18n": {
                 "es": {
@@ -19262,7 +19236,7 @@
               "category": "L",
               "question": "Lee: «Os domingos non traballamos. Xantamos coa familia.» ¿Qué hacen los domingos?",
               "options": [],
-              "correctAnswer": "Comen con la familia",
+              "correctAnswer": "Xantan coa familia",
               "explanation": "«Xantar» es comer y «coa» es «con a».",
               "i18n": {
                 "es": {
@@ -21550,7 +21524,7 @@
               "category": "L",
               "question": "Lee: «Para ir ao museo, segue todo recto e xira á esquerda.» ¿Hacia dónde gira?",
               "options": [],
-              "correctAnswer": "A la izquierda",
+              "correctAnswer": "Á esquerda",
               "explanation": "El texto dice «xira á esquerda».",
               "i18n": {
                 "es": {
@@ -21593,7 +21567,7 @@
               "category": "L",
               "question": "Lee: «A miña casa está preto do parque, pero lonxe do centro.» ¿Está cerca del centro?",
               "options": [],
-              "correctAnswer": "No",
+              "correctAnswer": "Non",
               "explanation": "El texto dice «lonxe do centro».",
               "i18n": {
                 "es": {
@@ -21636,7 +21610,7 @@
               "category": "L",
               "question": "Lee: «Marta vai á universidade en bicicleta. Tarda dez minutos.» ¿Cuánto tarda?",
               "options": [],
-              "correctAnswer": "Diez minutos",
+              "correctAnswer": "Dez minutos",
               "explanation": "El texto dice «dez minutos».",
               "i18n": {
                 "es": {
@@ -21679,7 +21653,7 @@
               "category": "L",
               "question": "Lee: «O tren a Vigo sae ás nove da estación.» ¿A qué hora sale?",
               "options": [],
-              "correctAnswer": "A las nueve",
+              "correctAnswer": "Ás nove",
               "explanation": "«Sae ás nove» indica la hora de salida.",
               "i18n": {
                 "es": {
@@ -21722,7 +21696,7 @@
               "category": "L",
               "question": "Lee: «Pedro vai ao traballo a pé. Vive preto.» ¿Cómo va al trabajo?",
               "options": [],
-              "correctAnswer": "A pie",
+              "correctAnswer": "A pé",
               "explanation": "«A pé» significa a pie.",
               "i18n": {
                 "es": {
@@ -24105,7 +24079,7 @@
               "category": "L",
               "question": "Lee: «Ana quere unha saia azul, pero a saia custa moito.» ¿Qué problema hay?",
               "options": [],
-              "correctAnswer": "Que es cara",
+              "correctAnswer": "Que é cara",
               "explanation": "«Custa moito» significa que es cara.",
               "i18n": {
                 "es": {
@@ -24148,7 +24122,7 @@
               "category": "L",
               "question": "Lee: «A tenda abre de luns a sábado, de 10 a 20 horas.» ¿Abre el domingo?",
               "options": [],
-              "correctAnswer": "No",
+              "correctAnswer": "Non",
               "explanation": "La tienda abre de lunes a sábado.",
               "i18n": {
                 "es": {
@@ -24191,7 +24165,7 @@
               "category": "L",
               "question": "Lee: «Pedro merca un abrigo negro e uns zapatos novos.» ¿Qué compra?",
               "options": [],
-              "correctAnswer": "Un abrigo negro y unos zapatos nuevos",
+              "correctAnswer": "Un abrigo negro e uns zapatos novos",
               "explanation": "«Merca» es compra.",
               "i18n": {
                 "es": {
@@ -26209,7 +26183,7 @@
               "category": "L",
               "question": "Lee: «En Galicia chove moito no outono e no inverno.» ¿Cuándo llueve mucho?",
               "options": [],
-              "correctAnswer": "En otoño e invierno",
+              "correctAnswer": "No outono e no inverno",
               "explanation": "El texto dice «outono e inverno».",
               "i18n": {
                 "es": {
@@ -26252,7 +26226,7 @@
               "category": "L",
               "question": "Lee: «Hoxe fai sol pero tamén fai frío.» ¿Cómo está el tiempo?",
               "options": [],
-              "correctAnswer": "Hace sol y frío",
+              "correctAnswer": "Fai sol e frío",
               "explanation": "El texto menciona las dos cosas.",
               "i18n": {
                 "es": {
@@ -26295,7 +26269,7 @@
               "category": "L",
               "question": "Lee: «En Vigo hai néboa pola mañá.» ¿Cuándo hay niebla?",
               "options": [],
-              "correctAnswer": "Por la mañana",
+              "correctAnswer": "Pola mañá",
               "explanation": "«Pola mañá» significa por la mañana.",
               "i18n": {
                 "es": {
@@ -26338,7 +26312,7 @@
               "category": "L",
               "question": "Lee: «No verán fai calor e vou á praia.» ¿Qué hace en verano?",
               "options": [],
-              "correctAnswer": "Va a la playa",
+              "correctAnswer": "Vai á praia",
               "explanation": "«Vou á praia» significa voy a la playa.",
               "i18n": {
                 "es": {
@@ -26381,7 +26355,7 @@
               "category": "L",
               "question": "Lee: «A temperatura é de dez graos. Está nubrado.» ¿Cuántos grados hace?",
               "options": [],
-              "correctAnswer": "Diez",
+              "correctAnswer": "Dez",
               "explanation": "El texto dice «dez graos».",
               "i18n": {
                 "es": {
@@ -28670,7 +28644,7 @@
               "category": "L",
               "question": "Lee: «Galicia ten catro provincias: A Coruña, Lugo, Ourense e Pontevedra.» ¿Cuántas provincias tiene?",
               "options": [],
-              "correctAnswer": "Cuatro",
+              "correctAnswer": "Catro",
               "explanation": "El texto nombra cuatro provincias.",
               "i18n": {
                 "es": {
@@ -28799,7 +28773,7 @@
               "category": "L",
               "question": "Lee: «Rosalía de Castro é unha escritora galega moi famosa.» ¿Quién es Rosalía de Castro?",
               "options": [],
-              "correctAnswer": "Una escritora gallega",
+              "correctAnswer": "Unha escritora galega",
               "explanation": "El texto dice «escritora galega».",
               "i18n": {
                 "es": {
@@ -28842,7 +28816,7 @@
               "category": "L",
               "question": "Lee: «O 17 de maio celébrase o Día das Letras Galegas.» ¿Qué se celebra el 17 de mayo?",
               "options": [],
-              "correctAnswer": "El Día das Letras Galegas",
+              "correctAnswer": "O Día das Letras Galegas",
               "explanation": "Es la fiesta de la literatura gallega.",
               "i18n": {
                 "es": {
@@ -28885,7 +28859,7 @@
               "category": "L",
               "question": "Lee: «As Illas Cíes están preto de Vigo e teñen praias moi bonitas.» ¿Dónde están las Islas Cíes?",
               "options": [],
-              "correctAnswer": "Cerca de Vigo",
+              "correctAnswer": "Preto de Vigo",
               "explanation": "El texto dice «preto de Vigo».",
               "i18n": {
                 "es": {
@@ -28928,7 +28902,7 @@
               "category": "L",
               "question": "Lee: «Radio Galega e TVG emiten en galego.» ¿En qué lengua emiten?",
               "options": [],
-              "correctAnswer": "Gallego",
+              "correctAnswer": "Galego",
               "explanation": "El texto dice «en galego».",
               "i18n": {
                 "es": {
@@ -28971,7 +28945,7 @@
               "category": "L",
               "question": "Lee: «Marta é programadora. Traballa en Vigo e gústalle camiñar.» ¿Qué le gusta a Marta?",
               "options": [],
-              "correctAnswer": "Caminar",
+              "correctAnswer": "Camiñar",
               "explanation": "El texto dice «gústalle camiñar».",
               "i18n": {
                 "es": {
@@ -29057,7 +29031,7 @@
               "category": "L",
               "question": "Lee: «A gaita é un instrumento tradicional galego.» ¿Qué es la gaita?",
               "options": [],
-              "correctAnswer": "Un instrumento tradicional gallego",
+              "correctAnswer": "Un instrumento tradicional galego",
               "explanation": "El texto lo define así.",
               "i18n": {
                 "es": {
