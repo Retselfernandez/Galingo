@@ -7,7 +7,7 @@ class AppConstants {
 
   static const String appName = 'Galingo';
   static const String appTagline = 'Aprende galego, paso a paso';
-  static const String appVersion = '1.5.0';
+  static const String appVersion = '1.5.1';
 
   // ─── Backend (telemetría + voz) ───────────────────────────────────────────
   /// URL base del backend. En la beta se compila con:

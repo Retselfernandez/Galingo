@@ -38,7 +38,7 @@
   "applicationSubCategory": "Language Learning",
   "operatingSystem": "Android, iOS, macOS, Windows, Web",
   "url": "https://retselfernandez.github.io/Galingo/",
-  "downloadUrl": "https://github.com/Retselfernandez/Galingo/releases/tag/beta",
+  "downloadUrl": "https://github.com/Retselfernandez/Galingo/releases/tag/v1.5.1-beta",
   "image": "https://retselfernandez.github.io/Galingo/assets/og.jpg",
   "description": "Galingo é unha app gratis para aprender galego A1 con voz local, repetición espazada e xogos. Descarga a beta para Android, iOS, macOS e Windows.",
   "inLanguage": [
@@ -53,7 +53,7 @@
     "priceCurrency": "EUR",
     "availability": "https://schema.org/InStock"
   },
-  "softwareVersion": "1.5.0",
+  "softwareVersion": "1.5.1",
   "license": "https://creativecommons.org/licenses/by-nc/4.0/",
   "author": {
     "@type": "Person",
@@ -72,6 +72,87 @@
   <link rel="preload" href="assets/fonts/inter-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "gl",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Que é Galingo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Galingo é unha app de microaprendizaxe para aprender galego A1, creada como TFM da Universidade de Vigo. Combina leccións curtas, repetición espazada e voz local."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "É gratis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Si. A beta é gratuíta e distribúese desde GitHub; non hai compras nin subscricións."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Funciona sen internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Si. As leccións, o repaso e a voz local funcionan sen conexión. A telemetría seudonimizada pode sincronizarse cando hai rede."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que nivel cobre?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Actualmente só A1: 12 unidades, 70 leccións e 573 exercicios. A2–B2 están no roadmap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "En que plataformas está?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Android (APK), iOS (sideload), macOS, Windows e Web. A versión Web non ten voz local; Windows está compilada pero pendente de proba en hardware."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como funciona a voz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A síntese usa o Proxecto Nós e o recoñecemento Whisper/sherpa-onnx no dispositivo. O audio non se envía a ningún servidor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Serve para preparar o CELGA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "É material complementario de nivel A1; non substitúe unha convocatoria oficial do CELGA."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Os meus datos están seguros?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O progreso gárdase cifrado con AES-256 en Hive. Non hai contas e o audio nunca sae do dispositivo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como reporto un erro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Desde Ajustes → Reportar problema. Tamén podes abrir un issue no repositorio de GitHub."
+      }
+    }
+  ]
+}
+  </script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -88,6 +169,7 @@
         <a href="#voz" data-i18n="nav.voice">Voz</a>
         <a href="#probas" data-i18n="nav.proof">Probas</a>
         <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
         <a href="#descarga" data-i18n="nav.download">Descarga</a>
       </nav>
       <div class="header-actions">
@@ -96,7 +178,7 @@
           <button type="button" data-lang="es" aria-pressed="false">ES</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <a class="btn btn-small btn-primary" href="https://github.com/Retselfernandez/Galingo/releases/tag/beta" data-i18n="nav.cta">Descargar</a>
+        <a class="btn btn-small btn-primary" href="https://github.com/Retselfernandez/Galingo/releases/tag/v1.5.1-beta" data-i18n="nav.cta">Descargar</a>
         <button class="menu" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav" data-i18n-aria-label="nav.menu.open">
           <span></span><span></span><span></span>
         </button>
@@ -108,14 +190,14 @@
     <section class="hero">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <div class="badge"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.badge">v1.5.0 · Beta · 100% Offline-First · Open Source</span></div>
+          <div class="badge"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.badge">v1.5.1 · Beta · 100% Offline-First · Open Source</span></div>
           <h1>
             <span data-i18n="hero.title1">Aprende galego falando.</span><br>
             <em data-i18n="hero.title2">Sen internet, sen esperas.</em>
           </h1>
           <p class="lead" data-i18n="hero.sub">Microaprendizaxe gamificada con repetición espazada probabilística (HLR) e voz neuronal no dispositivo. Unha app para aprender galego A1 ao teu ritmo, con Gabi ao lado.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/Retselfernandez/Galingo/releases/tag/beta">
+            <a class="btn btn-primary" href="https://github.com/Retselfernandez/Galingo/releases/tag/v1.5.1-beta">
               <span data-i18n="hero.cta1">Descargar APK Beta</span><span aria-hidden="true">↓</span>
             </a>
             <a class="btn btn-ghost" href="https://github.com/Retselfernandez/Galingo" target="_blank" rel="noopener">
@@ -349,15 +431,36 @@
       </div>
     </section>
 
+
+    <section class="section" id="faq">
+      <div class="shell">
+        <header class="section-head reveal">
+          <span class="num">06</span>
+          <h2 data-i18n="faq.title">Preguntas frecuentes</h2>
+          <p data-i18n="faq.sub">O esencial sobre Galingo, a beta e a privacidade. Todo o que precisas saber antes de probala.</p>
+        </header>
+        <div class="faq-grid">
+          <article class="faq-item reveal"><h3 data-i18n="faq.q1">Que é Galingo?</h3><p data-i18n="faq.a1">Galingo é unha app de microaprendizaxe para aprender galego A1, creada como TFM da Universidade de Vigo. Combina leccións curtas, repetición espazada e voz local.</p></article>
+          <article class="faq-item reveal"><h3 data-i18n="faq.q2">É gratis?</h3><p data-i18n="faq.a2">Si. A beta é gratuíta e distribúese desde GitHub; non hai compras nin subscricións.</p></article>
+          <article class="faq-item reveal"><h3 data-i18n="faq.q3">Funciona sen internet?</h3><p data-i18n="faq.a3">Si. As leccións, o repaso e a voz local funcionan sen conexión. A telemetría seudonimizada pode sincronizarse cando hai rede.</p></article>
+          <article class="faq-item reveal"><h3 data-i18n="faq.q4">Que nivel cobre?</h3><p data-i18n="faq.a4">Actualmente só A1: 12 unidades, 70 leccións e 573 exercicios. A2–B2 están no roadmap.</p></article>
+          <article class="faq-item reveal"><h3 data-i18n="faq.q5">En que plataformas está?</h3><p data-i18n="faq.a5">Android (APK), iOS (sideload), macOS, Windows e Web. A versión Web non ten voz local; Windows está compilada pero pendente de proba en hardware.</p></article>
+          <article class="faq-item reveal"><h3 data-i18n="faq.q6">Como funciona a voz?</h3><p data-i18n="faq.a6">A síntese usa o Proxecto Nós e o recoñecemento Whisper/sherpa-onnx no dispositivo. O audio non se envía a ningún servidor.</p></article>
+          <article class="faq-item reveal"><h3 data-i18n="faq.q7">Serve para preparar o CELGA?</h3><p data-i18n="faq.a7">É material complementario de nivel A1; non substitúe unha convocatoria oficial do CELGA.</p></article>
+          <article class="faq-item reveal"><h3 data-i18n="faq.q8">Os meus datos están seguros?</h3><p data-i18n="faq.a8">O progreso gárdase cifrado con AES-256 en Hive. Non hai contas e o audio nunca sae do dispositivo.</p></article>
+          <article class="faq-item reveal"><h3 data-i18n="faq.q9">Como reporto un erro?</h3><p data-i18n="faq.a9">Desde Ajustes → Reportar problema. Tamén podes abrir un issue no repositorio de GitHub.</p></article>
+        </div>
+      </div>
+    </section>
     <section class="section download" id="descarga">
       <div class="shell download-grid">
         <div class="reveal">
           <img class="download-icon" src="assets/app_icon_full.webp" alt="Icono de Galingo" width="72" height="72" loading="lazy">
-          <span class="num">06</span>
+          <span class="num">07</span>
           <h2 data-i18n="s6.title">Descarga e código aberto</h2>
           <p data-i18n="s6.sub">Probar Galingo é gratis. O código tamén está aberto para aprender, revisar ou continuar.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/Retselfernandez/Galingo/releases/tag/beta"><span data-i18n="s6.cta1">Descargar APK Beta</span><span aria-hidden="true">↓</span></a>
+            <a class="btn btn-primary" href="https://github.com/Retselfernandez/Galingo/releases/tag/v1.5.1-beta"><span data-i18n="s6.cta1">Descargar APK Beta</span><span aria-hidden="true">↓</span></a>
             <a class="btn btn-ghost" href="https://github.com/Retselfernandez/Galingo" target="_blank" rel="noopener"><span data-i18n="s6.cta2">Ver no GitHub</span><span aria-hidden="true">↗</span></a>
           </div>
           <div class="download-meta">
@@ -389,7 +492,7 @@ flutter build ios --release</code></pre>
       <a class="brand" href="#top"><img src="assets/logo_wordmark.png" alt="Galingo" width="112" height="39"></a>
       <p data-i18n="footer.tag">Aprende galego, paso a paso. Feito en Galicia.</p>
       <nav aria-label="Footer" data-i18n-aria-label="footer.nav">
-        <a href="https://github.com/Retselfernandez/Galingo/releases/tag/beta" data-i18n="footer.release">Release</a>
+        <a href="https://github.com/Retselfernandez/Galingo/releases/tag/v1.5.1-beta" data-i18n="footer.release">Release</a>
         <a href="https://github.com/Retselfernandez/Galingo" data-i18n="footer.repo">GitHub</a>
         <a href="privacy_policy.html" data-i18n="footer.privacy">Privacidade</a>
       </nav>

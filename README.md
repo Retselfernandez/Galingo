@@ -12,7 +12,7 @@ con motor de **repetición espaciada** y **voz en gallego 100 % en el dispositiv
 🌐 **Web oficial y demo:** https://retselfernandez.github.io/Galingo/
 
 [![CI](https://github.com/Retselfernandez/Galingo/actions/workflows/build_beta.yml/badge.svg)](https://github.com/Retselfernandez/Galingo/actions/workflows/build_beta.yml)
-[![Beta](https://img.shields.io/badge/⬇%20Descargar-APK%20beta-3DDC84?logo=android&logoColor=white)](https://github.com/Retselfernandez/Galingo/releases/tag/beta)
+[![Beta](https://img.shields.io/badge/⬇%20Descargar-APK%20beta-3DDC84?logo=android&logoColor=white)](https://github.com/Retselfernandez/Galingo/releases/tag/v1.5.1-beta)
 [![Flutter](https://img.shields.io/badge/Flutter-%E2%89%A5%203.19-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Plataformas](https://img.shields.io/badge/Android%20·%20iOS%20·%20macOS%20·%20Windows%20·%20Web-multiplataforma-6E4AFF)](#-plataformas)
 [![Idiomas](https://img.shields.io/badge/UI-8%20idiomas-blueviolet)](#-internacionalización)
@@ -243,7 +243,7 @@ suben por lotes al recuperar conexión.
 La beta se **compila y publica automáticamente** en cada *push* a `main`
 (GitHub Actions):
 
-**⬇️ https://github.com/Retselfernandez/Galingo/releases/tag/beta**
+**⬇️ https://github.com/Retselfernandez/Galingo/releases/tag/v1.5.1-beta**
 
 | Artefacto | Contenido |
 |---|---|
